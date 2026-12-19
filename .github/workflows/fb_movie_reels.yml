@@ -34,8 +34,12 @@ jobs:
           mkdir -p assets
           gh release download movie-source --repo kumargope/move -D assets/
           ls -lh assets/
-          printf "file '%s'\n" assets/part*.mp4 | sort > assets/list.txt
+          for f in assets/part*.mp4; do
+            printf "file '%s'\n" "$(basename "$f")"
+          done | sort > assets/list.txt
+          cat assets/list.txt
           ffmpeg -y -f concat -safe 0 -i assets/list.txt -c copy assets/movie.mp4
+          rm -f assets/part*.mp4 assets/list.txt
 
       - name: Cut 30s Clip and Upload to Facebook
         env:
